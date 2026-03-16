@@ -40,6 +40,18 @@ export interface ExamQuestion {
   relatedParagraphs: string[]
 }
 
+export interface ConsolidatedExamQuestion {
+  id: string
+  topic: string
+  question: string
+  solution: string
+  solutionType: 'freitext' | 'stichpunkte'
+  frequency: number
+  sources: string[]
+  tags: string[]
+  relatedParagraphs: string[]
+}
+
 export interface LectureSubsection {
   id: string
   title: string

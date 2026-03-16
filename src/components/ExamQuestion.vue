@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { ExamQuestion as ExamQuestionType } from '../types'
+import type { ConsolidatedExamQuestion } from '../types'
 import TopicTag from './TopicTag.vue'
 import ParagraphRef from './ParagraphRef.vue'
 
 defineProps<{
-  question: ExamQuestionType
+  question: ConsolidatedExamQuestion
 }>()
 
 const expanded = ref(false)
@@ -19,9 +19,19 @@ const expanded = ref(false)
     >
       <div class="flex items-start justify-between">
         <div class="flex-1">
-          <div class="flex items-center gap-2 mb-1">
-            <span class="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-0.5 rounded">
-              {{ question.source }}
+          <div class="flex items-center gap-2 mb-1 flex-wrap">
+            <span
+              v-for="source in question.sources"
+              :key="source"
+              class="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-0.5 rounded"
+            >
+              {{ source }}
+            </span>
+            <span
+              v-if="question.sources.length > 1"
+              class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded"
+            >
+              {{ question.sources.length }}× geprüft
             </span>
             <span
               class="text-xs font-bold px-2 py-0.5 rounded"
